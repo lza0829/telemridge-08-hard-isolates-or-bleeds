@@ -226,6 +226,14 @@ th {
   word-break: break-all;
 }
 
+tr.current td {
+  background: #eef6d9;
+}
+
+.stat .tag {
+  margin-left: 0.3rem;
+}
+
 .msg {
   margin-top: 0.6rem;
   font-size: 0.86rem;

@@ -1,0 +1,86 @@
+{
+  "甲深度": 30,
+  "乙深度": 2,
+  "丙深度": 0,
+  "听法": "连坐",
+  "连坐拒收回执": [
+    {
+      "ok": false,
+      "reason": "连坐硬水",
+      "status": "拒收",
+      "seq": 3,
+      "own_depth": 2,
+      "blocking": [
+        {
+          "id": 1,
+          "name": "脊端甲",
+          "depth": 30
+        }
+      ]
+    },
+    {
+      "ok": false,
+      "reason": "连坐硬水",
+      "status": "拒收",
+      "seq": 3,
+      "own_depth": 2,
+      "blocking": [
+        {
+          "id": 1,
+          "name": "脊端甲",
+          "depth": 30
+        }
+      ]
+    }
+  ],
+  "连坐旁证事件": [
+    {
+      "id": 32,
+      "device_id": 2,
+      "kind": "连坐拒收",
+      "detail": "seq=3|own=2|blocking=脊端甲@30",
+      "at": "2026-12-04T19:59:04Z"
+    },
+    {
+      "id": 31,
+      "device_id": 2,
+      "kind": "连坐拒收",
+      "detail": "seq=3|own=2|blocking=脊端甲@30",
+      "at": "2026-12-04T19:59:04Z"
+    }
+  ],
+  "水位读": {
+    "depth": 32,
+    "cells": [
+      {
+        "id": 1,
+        "name": "脊端甲",
+        "depth": 30,
+        "over_hard": true
+      },
+      {
+        "id": 2,
+        "name": "脊端乙",
+        "depth": 2,
+        "over_hard": false
+      },
+      {
+        "id": 3,
+        "name": "脊端丙",
+        "depth": 0,
+        "over_hard": false
+      }
+    ],
+    "cross_hard": "连坐",
+    "buffer_cap": 40,
+    "soft_water": 20,
+    "hard_water": 30,
+    "over_soft": true,
+    "over_hard": true
+  },
+  "端名册": {
+    "脊端甲": 1,
+    "脊端乙": 2,
+    "脊端丙": 3
+  }
+}

@@ -18,6 +18,7 @@
           <input v-model="payload" placeholder="如 温22.1" />
         </label>
         <button @click="send">写入入缓</button>
+        <span class="tag">当前端：{{ currentDevice.name }}</span>
       </div>
       <p class="msg" :class="{ err }">{{ msg }}</p>
     </div>
@@ -47,14 +48,19 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { api } from "../api";
+import { currentDevice } from "../current";
 
 const rows = ref([]);
-const deviceId = ref(1);
+const deviceId = ref(currentDevice.value.id);
 const payload = ref("温22.0");
 const msg = ref("");
 const err = ref(false);
+
+watch(currentDevice, (d) => {
+  deviceId.value = d.id;
+});
 
 async function load() {
   rows.value = await api.get("/入缓条");
@@ -63,7 +69,7 @@ async function send() {
   err.value = false;
   try {
     const r = await api.post("/入缓条", { device_id: deviceId.value, payload: payload.value });
-    msg.value = JSON.stringify(r);
+    msg.value = `回执：${JSON.stringify(r)}`;
     await load();
   } catch (e) {
     err.value = true;

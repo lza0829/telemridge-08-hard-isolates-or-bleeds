@@ -21,6 +21,7 @@ class PolicyIn(BaseModel):
     downsample_n: int | None = None
     replay_window_sec: int | None = None
     frozen: str | None = None
+    cross_hard: str | None = None
 
 
 class DeviceIn(BaseModel):
@@ -137,13 +138,18 @@ def set_policy(body: PolicyIn):
             if body.replay_window_sec is not None
             else pol["replay_window_sec"],
             "frozen": body.frozen or pol["frozen"],
+            "cross_hard": body.cross_hard or pol["cross_hard"],
         }
         if fields["backpressure"] not in ("丢弃", "拒收", "降采样"):
             raise HTTPException(400, "背压模式无效")
+        if fields["cross_hard"] not in ("隔离", "连坐"):
+            raise HTTPException(400, "跨端硬水听法无效")
+        if not (1 <= int(fields["soft_water"]) <= int(fields["hard_water"]) <= int(fields["buffer_cap"])):
+            raise HTTPException(400, "水位档位无效：须满足 1≤软水位≤硬水位≤缓冲上限")
         conn.execute(
             """
             UPDATE policy SET buffer_cap=?, soft_water=?, hard_water=?, backpressure=?,
-              downsample_n=?, replay_window_sec=?, frozen=? WHERE id=1
+              downsample_n=?, replay_window_sec=?, frozen=?, cross_hard=? WHERE id=1
             """,
             (
                 fields["buffer_cap"],
@@ -153,6 +159,7 @@ def set_policy(body: PolicyIn):
                 fields["downsample_n"],
                 fields["replay_window_sec"],
                 fields["frozen"],
+                fields["cross_hard"],
             ),
         )
         telem.add_event(conn, None, "改策略", str(fields))
@@ -164,14 +171,20 @@ def set_policy(body: PolicyIn):
 def watermark():
     with db() as conn:
         pol = telem.get_policy(conn)
-        depth = telem.active_depth(conn)
+        hard = int(pol["hard_water"])
+        cells = [
+            {**c, "over_hard": c["depth"] >= hard} for c in telem.named_depths(conn)
+        ]
+        depth = sum(c["depth"] for c in cells)
         return {
             "depth": depth,
+            "cells": cells,
+            "cross_hard": pol["cross_hard"],
             "buffer_cap": pol["buffer_cap"],
             "soft_water": pol["soft_water"],
             "hard_water": pol["hard_water"],
             "over_soft": depth >= int(pol["soft_water"]),
-            "over_hard": depth >= int(pol["hard_water"]),
+            "over_hard": depth >= hard,
         }
 
 
@@ -333,6 +346,7 @@ def verify():
         ).fetchone()
         water = {
             "depth": telem.active_depth(conn),
+            "cells": telem.named_depths(conn),
             **row_dict(telem.get_policy(conn)),
         }
         return {"projection": row_dict(row), "watermark": water}

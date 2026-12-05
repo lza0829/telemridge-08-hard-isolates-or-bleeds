@@ -1,0 +1,59 @@
+{
+  "当前端甲时回执": {
+    "ok": false,
+    "reason": "连坐硬水",
+    "status": "拒收",
+    "seq": 3,
+    "own_depth": 2,
+    "blocking": [
+      {
+        "id": 1,
+        "name": "脊端甲",
+        "depth": 30
+      }
+    ]
+  },
+  "当前端乙时回执": {
+    "ok": false,
+    "reason": "连坐硬水",
+    "status": "拒收",
+    "seq": 3,
+    "own_depth": 2,
+    "blocking": [
+      {
+        "id": 1,
+        "name": "脊端甲",
+        "depth": 30
+      }
+    ]
+  },
+  "水位读": {
+    "depth": 32,
+    "cells": [
+      {
+        "id": 1,
+        "name": "脊端甲",
+        "depth": 30,
+        "over_hard": true
+      },
+      {
+        "id": 2,
+        "name": "脊端乙",
+        "depth": 2,
+        "over_hard": false
+      },
+      {
+        "id": 3,
+        "name": "脊端丙",
+        "depth": 0,
+        "over_hard": false
+      }
+    ],
+    "cross_hard": "连坐",
+    "buffer_cap": 40,
+    "soft_water": 20,
+    "hard_water": 30,
+    "over_soft": true,
+    "over_hard": true
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "策略页": {
+    "id": 1,
+    "buffer_cap": 40,
+    "soft_water": 20,
+    "hard_water": 30,
+    "backpressure": "拒收",
+    "downsample_n": 3,
+    "replay_window_sec": 120,
+    "frozen": "否",
+    "cross_hard": "连坐"
+  },
+  "水位读": {
+    "depth": 32,
+    "cells": [
+      {
+        "id": 1,
+        "name": "脊端甲",
+        "depth": 30,
+        "over_hard": true
+      },
+      {
+        "id": 2,
+        "name": "脊端乙",
+        "depth": 2,
+        "over_hard": false
+      },
+      {
+        "id": 3,
+        "name": "脊端丙",
+        "depth": 0,
+        "over_hard": false
+      }
+    ],
+    "cross_hard": "连坐",
+    "buffer_cap": 40,
+    "soft_water": 20,
+    "hard_water": 30,
+    "over_soft": true,
+    "over_hard": true
+  },
+  "乙回执行": [
+    {
+      "id": 32,
+      "device_id": 2,
+      "seq": 2,
+      "payload": "跨端辛",
+      "status": "在缓",
+      "at": "2026-12-04T19:59:03Z",
+      "device_name": "脊端乙"
+    },
+    {
+      "id": 31,
+      "device_id": 2,
+      "seq": 1,
+      "payload": "跨端辛",
+      "status": "在缓",
+      "at": "2026-12-04T19:59:03Z",
+      "device_name": "脊端乙"
+    }
+  ],
+  "连坐旁证事件": [
+    {
+      "id": 34,
+      "device_id": 2,
+      "kind": "连坐拒收",
+      "detail": "seq=3|own=2|blocking=脊端甲@30",
+      "at": "2026-12-04T19:59:04Z"
+    },
+    {
+      "id": 33,
+      "device_id": 2,
+      "kind": "连坐拒收",
+      "detail": "seq=3|own=2|blocking=脊端甲@30",
+      "at": "2026-12-04T19:59:04Z"
+    }
+  ]
+}

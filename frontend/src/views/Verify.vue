@@ -15,7 +15,12 @@
         深度={{ data.watermark.depth }} / 上限={{ data.watermark.buffer_cap }} · 软={{
           data.watermark.soft_water
         }}
-        · 硬={{ data.watermark.hard_water }} · 背压={{ data.watermark.backpressure }}
+        · 硬={{ data.watermark.hard_water }} · 背压={{ data.watermark.backpressure }} · 跨端={{
+          data.watermark.cross_hard
+        }}
+      </p>
+      <p class="mono" v-if="data.watermark.cells">
+        分格：{{ data.watermark.cells.map((c) => `${c.name}=${c.depth}`).join(" · ") }}
       </p>
     </div>
   </div>

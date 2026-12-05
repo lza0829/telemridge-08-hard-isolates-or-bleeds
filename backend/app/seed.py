@@ -13,16 +13,16 @@ def seed_if_empty() -> None:
         return
     t = now()
     conn.execute(
-        "INSERT INTO devices(id, name, online, last_seen) VALUES (1,'脊端甲','是',?),(2,'脊端乙','是',?)",
-        (t, t),
+        "INSERT INTO devices(id, name, online, last_seen) VALUES (1,'脊端甲','是',?),(2,'脊端乙','是',?),(3,'脊端丙','是',?)",
+        (t, t, t),
     )
     conn.execute(
         """
-        INSERT INTO policy(id, buffer_cap, soft_water, hard_water, backpressure, downsample_n, replay_window_sec, frozen)
-        VALUES (1, 40, 20, 30, '丢弃', 3, 120, '否')
+        INSERT INTO policy(id, buffer_cap, soft_water, hard_water, backpressure, downsample_n, replay_window_sec, frozen, cross_hard)
+        VALUES (1, 40, 20, 30, '丢弃', 3, 120, '否', '隔离')
         """
     )
-    conn.execute("INSERT INTO disconnects(device_id, since, pending) VALUES (1,NULL,0),(2,NULL,0)")
+    conn.execute("INSERT INTO disconnects(device_id, since, pending) VALUES (1,NULL,0),(2,NULL,0),(3,NULL,0)")
     for i, payload in enumerate(["温21.0", "温21.2", "湿44", "温21.4", "湿45"], start=1):
         conn.execute(
             "INSERT INTO buffer_rows(device_id, seq, payload, status, at) VALUES (1,?,?, '在缓', ?)",

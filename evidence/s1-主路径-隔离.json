@@ -1,0 +1,73 @@
+{
+  "甲深度": 30,
+  "乙深度": 2,
+  "丙深度": 0,
+  "听法": "隔离",
+  "乙回执": [
+    {
+      "ok": true,
+      "reason": "已入缓",
+      "status": "在缓",
+      "seq": 1,
+      "depth": 31,
+      "own_depth": 1
+    },
+    {
+      "ok": true,
+      "reason": "已入缓",
+      "status": "在缓",
+      "seq": 2,
+      "depth": 32,
+      "own_depth": 2
+    }
+  ],
+  "水位读": {
+    "depth": 32,
+    "cells": [
+      {
+        "id": 1,
+        "name": "脊端甲",
+        "depth": 30,
+        "over_hard": true
+      },
+      {
+        "id": 2,
+        "name": "脊端乙",
+        "depth": 2,
+        "over_hard": false
+      },
+      {
+        "id": 3,
+        "name": "脊端丙",
+        "depth": 0,
+        "over_hard": false
+      }
+    ],
+    "cross_hard": "隔离",
+    "buffer_cap": 40,
+    "soft_water": 20,
+    "hard_water": 30,
+    "over_soft": true,
+    "over_hard": true
+  },
+  "入缓条乙行": [
+    {
+      "id": 32,
+      "device_id": 2,
+      "seq": 2,
+      "payload": "跨端辛",
+      "status": "在缓",
+      "at": "2026-12-04T19:59:03Z",
+      "device_name": "脊端乙"
+    },
+    {
+      "id": 31,
+      "device_id": 2,
+      "seq": 1,
+      "payload": "跨端辛",
+      "status": "在缓",
+      "at": "2026-12-04T19:59:03Z",
+      "device_name": "脊端乙"
+    }
+  ]
+}

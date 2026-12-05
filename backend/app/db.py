@@ -86,3 +86,8 @@ def init_schema(conn: sqlite3.Connection) -> None:
         );
         """
     )
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(policy)").fetchall()}
+    if "cross_hard" not in cols:
+        conn.execute(
+            "ALTER TABLE policy ADD COLUMN cross_hard TEXT NOT NULL DEFAULT '隔离'"
+        )

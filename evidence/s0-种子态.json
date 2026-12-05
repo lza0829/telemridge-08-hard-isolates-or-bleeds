@@ -1,0 +1,47 @@
+{
+  "水位读": {
+    "depth": 5,
+    "cells": [
+      {
+        "id": 1,
+        "name": "脊端甲",
+        "depth": 5,
+        "over_hard": false
+      },
+      {
+        "id": 2,
+        "name": "脊端乙",
+        "depth": 0,
+        "over_hard": false
+      },
+      {
+        "id": 3,
+        "name": "脊端丙",
+        "depth": 0,
+        "over_hard": false
+      }
+    ],
+    "cross_hard": "隔离",
+    "buffer_cap": 40,
+    "soft_water": 20,
+    "hard_water": 30,
+    "over_soft": false,
+    "over_hard": false
+  },
+  "策略页": {
+    "id": 1,
+    "buffer_cap": 40,
+    "soft_water": 20,
+    "hard_water": 30,
+    "backpressure": "丢弃",
+    "downsample_n": 3,
+    "replay_window_sec": 120,
+    "frozen": "否",
+    "cross_hard": "隔离"
+  },
+  "端名册": {
+    "脊端甲": 1,
+    "脊端乙": 2,
+    "脊端丙": 3
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "失败前策略": {
+    "id": 1,
+    "buffer_cap": 40,
+    "soft_water": 20,
+    "hard_water": 30,
+    "backpressure": "拒收",
+    "downsample_n": 3,
+    "replay_window_sec": 120,
+    "frozen": "否",
+    "cross_hard": "隔离"
+  },
+  "失败后策略": {
+    "id": 1,
+    "buffer_cap": 40,
+    "soft_water": 20,
+    "hard_water": 30,
+    "backpressure": "拒收",
+    "downsample_n": 3,
+    "replay_window_sec": 120,
+    "frozen": "否",
+    "cross_hard": "隔离"
+  },
+  "失败前深度": {
+    "脊端甲": 0,
+    "脊端乙": 30,
+    "脊端丙": 0
+  },
+  "失败后深度": {
+    "脊端甲": 0,
+    "脊端乙": 30,
+    "脊端丙": 0
+  },
+  "失败回执": [
+    {
+      "detail": "水位档位无效：须满足 1≤软水位≤硬水位≤缓冲上限"
+    },
+    {
+      "detail": "水位档位无效：须满足 1≤软水位≤硬水位≤缓冲上限"
+    },
+    {
+      "detail": "跨端硬水听法无效"
+    }
+  ],
+  "跨端半8": {
+    "id": 1,
+    "device_id": 2,
+    "payload": "跨端半8",
+    "status": "进行中",
+    "at": "2026-12-04T19:59:45Z",
+    "device_name": "脊端乙"
+  }
+}

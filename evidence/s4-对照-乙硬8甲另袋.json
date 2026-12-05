@@ -1,0 +1,45 @@
+{
+  "连坐档回执": {
+    "ok": false,
+    "reason": "硬水位拒收",
+    "status": "拒收",
+    "seq": 33,
+    "own_depth": 30
+  },
+  "隔离档回执": {
+    "ok": false,
+    "reason": "硬水位拒收",
+    "status": "拒收",
+    "seq": 33,
+    "own_depth": 30
+  },
+  "水位读": {
+    "depth": 30,
+    "cells": [
+      {
+        "id": 1,
+        "name": "脊端甲",
+        "depth": 0,
+        "over_hard": false
+      },
+      {
+        "id": 2,
+        "name": "脊端乙",
+        "depth": 30,
+        "over_hard": true
+      },
+      {
+        "id": 3,
+        "name": "脊端丙",
+        "depth": 0,
+        "over_hard": false
+      }
+    ],
+    "cross_hard": "隔离",
+    "buffer_cap": 40,
+    "soft_water": 20,
+    "hard_water": 30,
+    "over_soft": true,
+    "over_hard": true
+  }
+}

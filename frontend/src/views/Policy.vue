@@ -20,8 +20,18 @@
             <option>是</option>
           </select>
         </label>
+        <label
+          >跨端硬水听法
+          <select v-model="form.cross_hard">
+            <option>隔离</option>
+            <option>连坐</option>
+          </select>
+        </label>
         <button @click="save">保存策略</button>
       </div>
+      <p class="msg">
+        隔离：一端触硬不拖他端；连坐：任一端触硬，他端写入同挡。此开关与背压骨的模式开关相互独立。
+      </p>
       <p class="msg" :class="{ err }">{{ msg }}</p>
     </div>
   </div>
@@ -47,6 +57,7 @@ async function save() {
         hard_water: form.hard_water,
         replay_window_sec: form.replay_window_sec,
         frozen: form.frozen,
+        cross_hard: form.cross_hard,
       })
     );
     msg.value = "策略已保存";
